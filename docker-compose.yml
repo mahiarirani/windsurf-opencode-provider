@@ -1,0 +1,14 @@
+services:
+  windsurf-api:
+    image: ghcr.io/dwgx/windsurf-api:latest
+    restart: unless-stopped
+    init: true
+    environment:
+      API_KEY: ${API_KEY}
+      DASHBOARD_PASSWORD: ${DASHBOARD_PASSWORD}
+    ports:
+      - "3003:3003"
+    volumes:
+      - ./.docker-data/data:/data
+      - ./.docker-data/opt/windsurf:/opt/windsurf
+      - ./.docker-data/tmp/windsurf-workspace:/tmp/windsurf-workspace
